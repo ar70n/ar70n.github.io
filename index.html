@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2026-12-23c">
+  <link rel="stylesheet" href="styles.css?v=2026-12-23d">
 </head>
 <body>
   <div class="wash" aria-hidden="true"></div>
@@ -21,7 +21,6 @@
     <nav class="nav" aria-label="Main">
       <a class="brand" href="#top">Antonio Moroño</a>
       <div class="nav-links">
-        <a href="#open-source">Open source</a>
         <a href="#work">Work</a>
         <a href="#experience">Experience</a>
         <a href="#bridge">Math × Code</a>
@@ -63,92 +62,6 @@
       </div>
     </section>
 
-    <section id="open-source" class="wrap section">
-      <header class="section-head">
-        <p class="eyebrow">Open source</p>
-        <h2>I break MCP servers, then help <em>fix</em> them.</h2>
-      </header>
-
-      <article class="card project ink tester">
-        <div class="project-top">
-          <p class="tag">mcp-tester · Python</p>
-          <a class="ext" href="https://github.com/ar70n/mcp-tester" rel="noopener">Source on GitHub ↗</a>
-        </div>
-        <h3>A stress test for the servers behind <em>AI agents</em></h3>
-        <p>AI agents reach other software through servers that speak the Model Context Protocol. Most are tried with one client, on a good day. mcp-tester tries the bad days: broken messages, cancelled calls, proxies in the middle, an API that stops answering halfway.</p>
-
-        <figure class="cancel-demo" id="cancel-demo">
-          <figcaption>
-            <h4>The cancel that didn't cancel</h4>
-            <p>A bug it found in mcp-remote, a bridge between local clients and remote servers. The client cancels a request and hears nothing more, so all looks well. Behind the bridge, the server is still working.</p>
-          </figcaption>
-          <div class="lanes">
-            <div class="lane" data-lane="before" role="img" aria-label="Before the fix: the client cancels, the bridge posts a cancellation note, the server ignores it and runs the job to the end.">
-              <p class="lane-title">Before the fix</p>
-              <div class="route">
-                <span class="node">Client</span><span class="wire"><i class="packet"></i></span><span class="node">mcp-remote</span><span class="wire"><i class="packet"></i></span><span class="node">Server</span>
-              </div>
-              <div class="work"><span class="work-label">Server work</span><span class="work-bar"><i></i></span></div>
-              <p class="lane-status">The server ran the whole job for nobody.</p>
-            </div>
-            <div class="lane" data-lane="after" role="img" aria-label="After the fix: the client cancels, the bridge closes the response stream and the server stops partway through the job.">
-              <p class="lane-title">After the fix</p>
-              <div class="route">
-                <span class="node">Client</span><span class="wire"><i class="packet"></i></span><span class="node">mcp-remote</span><span class="wire closed"><i class="packet"></i></span><span class="node">Server</span>
-              </div>
-              <div class="work"><span class="work-label">Server work</span><span class="work-bar"><i></i></span></div>
-              <p class="lane-status">The stream closed and the server stopped.</p>
-            </div>
-          </div>
-          <button class="replay" id="cancel-replay" type="button" hidden><span aria-hidden="true">↺</span> Replay</button>
-        </figure>
-
-        <div class="columns">
-          <div>
-            <h4>How it finds them</h4>
-            <p>It talks to the server with its own client, checks every reply against the specification and generates odd inputs with property-based testing. Behind a proxy it places a spy server, which is how the bug above came to light.</p>
-          </div>
-          <div>
-            <h4>What it hands back</h4>
-            <p>Each failure is reduced to the smallest set of messages that still triggers it, confirmed on a fresh process and saved so that anyone can replay it. Maintainers get a reproducer, not just a complaint.</p>
-          </div>
-        </div>
-        <pre class="command" tabindex="0" aria-label="Command to try it"><code>uvx mcp-torture run --stdio "npx -y @modelcontextprotocol/server-everything stdio"</code></pre>
-        <ul class="chips">
-          <li>Python</li><li>asyncio</li><li>Hypothesis</li><li>JSON-RPC</li><li>Docker</li><li>GitHub Actions</li><li><a href="https://pypi.org/project/mcp-torture/" rel="noopener">On PyPI as mcp-torture ↗</a></li>
-        </ul>
-      </article>
-
-      <h3 class="merged-title">Five fixes merged into <em>four</em> projects</h3>
-      <div class="merged">
-        <article class="card fix">
-          <p class="merged-badge"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/></svg>Merged Dec 2026</p>
-          <h4>FastMCP</h4>
-          <p>Its proxy told older clients that <code>ping</code> didn't exist whenever the server behind it spoke the newer protocol.</p>
-          <p class="pr-links"><a href="https://github.com/PrefectHQ/fastmcp/pull/7454" rel="noopener">PR #7454 ↗</a></p>
-        </article>
-        <article class="card fix">
-          <p class="merged-badge"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/></svg>Merged Dec 2026</p>
-          <h4>MCP Rust SDK</h4>
-          <p>In the official SDK, one notification arriving too early shut the whole server down.</p>
-          <p class="pr-links"><a href="https://github.com/modelcontextprotocol/rust-sdk/pull/1506" rel="noopener">PR #1506 ↗</a></p>
-        </article>
-        <article class="card fix">
-          <p class="merged-badge"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/></svg>Merged Dec 2026</p>
-          <h4>Supabase MCP</h4>
-          <p>When the documentation API was down, clients couldn't list any of the server's tools, or waited forever.</p>
-          <p class="pr-links"><a href="https://github.com/supabase/mcp/pull/721" rel="noopener">PR #721 ↗</a></p>
-        </article>
-        <article class="card fix">
-          <p class="merged-badge"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/></svg>Merged Dec 2026</p>
-          <h4>mcp-remote</h4>
-          <p>Cancelled requests kept running on the server, in two separate code paths. Fixed as of version 0.17.5.</p>
-          <p class="pr-links"><a href="https://github.com/punkpeye/mcp-remote/pull/409" rel="noopener">PR #409 ↗</a> <a href="https://github.com/punkpeye/mcp-remote/pull/415" rel="noopener">PR #415 ↗</a></p>
-        </article>
-      </div>
-      <p class="more merged-more">A sixth bug, in Arcade MCP, was <a href="https://github.com/ArcadeAI/arcade-mcp/pull/1064" rel="noopener">fixed by its own team ↗</a> after my report. More fixes are in review, including ToolHive, Notion and the official TypeScript SDK: <a href="https://github.com/search?q=author%3Aar70n+type%3Apr+-user%3Aar70n&amp;type=pullrequests" rel="noopener">see them all ↗</a></p>
-    </section>
-
     <section id="work" class="wrap section">
       <header class="section-head">
         <p class="eyebrow">Selected work</p>
@@ -156,6 +69,85 @@
       </header>
 
       <div class="projects">
+        <article class="card project ink tester" id="mcp-tester">
+          <div class="project-top">
+            <p class="tag">Personal project · Open source</p>
+            <a class="ext" href="https://github.com/ar70n/mcp-tester" rel="noopener">Source on GitHub ↗</a>
+          </div>
+          <h3>A stress test for the servers behind <em>AI agents</em></h3>
+          <p>AI agents reach other software through servers that speak the Model Context Protocol (MCP). Most are tried with one client, on a good day. My mcp-tester tries the bad days: broken messages, cancelled calls, proxies in the middle, an API that stops answering halfway.</p>
+
+          <figure class="stop-demo" id="stop-demo">
+            <figcaption>
+              <h4>One bug it found: Stop didn't stop</h4>
+              <p>You ask an agent to search your files, change your mind and press Stop. The agent goes quiet, so it looks as if it worked. But mcp-remote, the bridge to the server, passed your Stop on in a way the server ignored.</p>
+            </figcaption>
+            <div class="scene">
+              <div class="panel you">
+                <p class="panel-title">What you see</p>
+                <p class="bubble">Find this customer in our 60 files.</p>
+                <p class="reply" data-reply>Search stopped.</p>
+                <p class="stop pressed" data-stop><span aria-hidden="true"></span><b>You pressed Stop</b></p>
+              </div>
+              <div class="panel before" data-server="before" role="img" aria-label="The server before the fix: 24 files read when you press Stop, and it goes on to read all 60.">
+                <p class="panel-title">The server, before the fix</p>
+                <div class="files"><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i></div>
+                <p class="count">60 of 60 files read</p>
+                <p class="verdict">36 of them after you pressed Stop</p>
+              </div>
+              <div class="panel after" data-server="after" role="img" aria-label="The server after the fix: 24 files read when you press Stop, and it stops there.">
+                <p class="panel-title">The server, after the fix</p>
+                <div class="files"><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <p class="count">24 of 60 files read</p>
+                <p class="verdict">It stopped when you did</p>
+              </div>
+            </div>
+            <button class="replay" id="stop-replay" type="button" hidden><span aria-hidden="true">↺</span> Replay</button>
+          </figure>
+
+          <div class="merged">
+            <h4>Five fixes merged into four projects</h4>
+            <ul>
+              <li>
+                <h5><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/></svg>FastMCP</h5>
+                <p>Its proxy told older clients that <code>ping</code> didn't exist whenever the server behind it spoke the newer protocol.</p>
+                <p class="pr-links"><a href="https://github.com/PrefectHQ/fastmcp/pull/7454" rel="noopener">PR #7454 ↗</a></p>
+              </li>
+              <li>
+                <h5><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/></svg>MCP Rust SDK</h5>
+                <p>In the official SDK, one notification arriving too early shut the whole server down.</p>
+                <p class="pr-links"><a href="https://github.com/modelcontextprotocol/rust-sdk/pull/1506" rel="noopener">PR #1506 ↗</a></p>
+              </li>
+              <li>
+                <h5><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/></svg>Supabase MCP</h5>
+                <p>When the documentation API was down, clients couldn't list any of the server's tools, or waited forever.</p>
+                <p class="pr-links"><a href="https://github.com/supabase/mcp/pull/721" rel="noopener">PR #721 ↗</a></p>
+              </li>
+              <li>
+                <h5><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/></svg>mcp-remote</h5>
+                <p>Cancelled requests kept running on the server, in two separate code paths. This is the bug shown above.</p>
+                <p class="pr-links"><a href="https://github.com/punkpeye/mcp-remote/pull/409" rel="noopener">PR #409 ↗</a> <a href="https://github.com/punkpeye/mcp-remote/pull/415" rel="noopener">PR #415 ↗</a></p>
+              </li>
+            </ul>
+            <p class="merged-more">A sixth bug, in Arcade MCP, was <a href="https://github.com/ArcadeAI/arcade-mcp/pull/1064" rel="noopener">fixed by its own team ↗</a> after my report. More fixes are in review, including ToolHive, Notion and the official TypeScript SDK: <a href="https://github.com/search?q=author%3Aar70n+type%3Apr+-user%3Aar70n&amp;type=pullrequests" rel="noopener">see them all ↗</a></p>
+          </div>
+
+          <div class="columns">
+            <div>
+              <h4>How it finds them</h4>
+              <p>It talks to the server with its own client, checks every reply against the specification and generates odd inputs with property-based testing. To test a go-between, it puts a spy server behind it, which is how the Stop bug came to light.</p>
+            </div>
+            <div>
+              <h4>What it hands back</h4>
+              <p>Each failure is reduced to the smallest set of messages that still triggers it, confirmed on a fresh process and saved so that anyone can replay it. Maintainers get a reproducer, not just a complaint.</p>
+            </div>
+          </div>
+          <pre class="command" tabindex="0" aria-label="Command to try it"><code>uvx mcp-torture run --stdio "npx -y @modelcontextprotocol/server-everything stdio"</code></pre>
+          <ul class="chips">
+            <li>Python</li><li>asyncio</li><li>Hypothesis</li><li>JSON-RPC</li><li>Docker</li><li>GitHub Actions</li><li><a href="https://pypi.org/project/mcp-torture/" rel="noopener">On PyPI as mcp-torture ↗</a></li>
+          </ul>
+        </article>
+
         <article class="card project feature">
           <div class="project-top">
             <p class="tag">Personal project</p>
@@ -483,7 +475,7 @@
   <!-- Bump ?v= when these files change, so returning visitors skip their cached copy -->
   <script src="main.js?v=2026-11-04" defer></script>
   <script src="thesis-flow.js?v=2026-11-04e" defer></script>
-  <script src="cancel-demo.js?v=2026-12-23" defer></script>
+  <script src="stop-demo.js?v=2026-12-23" defer></script>
   <script src="strategy-charts.js?v=2026-12-23b" defer></script>
 </body>
 </html>
