@@ -135,7 +135,8 @@
     }
   }
 
-  fetch("data/strategies.json?v=" + section.dataset.version)
+  // The data changes daily, so always check for a newer copy
+  fetch("data/strategies.json", { cache: "no-cache" })
     .then((response) => {
       if (!response.ok) throw new Error("strategies.json: " + response.status);
       return response.json();
@@ -146,10 +147,22 @@
         const data = strategies[box.dataset.chart];
         const isDemo = box.dataset.series === "demo";
         const points = data && (isDemo ? data.demo : data.backtest);
-        if (!points || points.length < 2) continue;
+        if (!points || points.length < 2) {
+          box.hidden = true;
+          continue;
+        }
         const options = isDemo ? { cls: "line-demo", height: 110 } : { ...BACKTEST, markers: data.markers };
         box.tabIndex = 0;
         charts.push(() => draw(box, points, options));
+      }
+      for (const note of section.querySelectorAll("[data-demo-result]")) {
+        const points = (strategies[note.dataset.demoResult] || {}).demo || [];
+        if (points.length < 2) continue;
+        const [date, value] = points[points.length - 1];
+        note.replaceChildren();
+        html("b", percent(value, 1), note);
+        note.append(" by " + longDate(Date.parse(date)));
+        note.hidden = false;
       }
       fillTable(section.querySelector("table"), strategies);
       section.classList.add("ready");
