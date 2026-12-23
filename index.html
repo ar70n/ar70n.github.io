@@ -75,20 +75,20 @@
             <a class="ext" href="https://github.com/ar70n/trading-bot" rel="noopener">Source on GitHub ↗</a>
           </div>
           <h3>Systematic trading <em>bot</em></h3>
-          <p>A long-only swing strategy, ported from AmiBroker's AFL to Python on the Interactive Brokers API with AI-assisted tools. The strategy itself comes from published work by Critical Trading. My part is making it run unattended and safely.</p>
+          <p>A Python bot that puts three strategies on trial, in US stocks, bitcoin and the dollar–yen exchange rate, always with demo money. The ideas come from published work; the stock strategy, for instance, is Critical Trading's, ported from AmiBroker's AFL. My part, with AI-assisted tools, is putting them to the test and making them run safely.</p>
           <div class="columns">
             <div>
               <h4>The design problem</h4>
-              <p>The machine shouldn't have to be awake at the market open. So the bot runs once before the session and hands the broker everything it needs: market-on-open entries, ATR-based stops and limit-on-close exits, linked so that one exit cancels the other.</p>
+              <p>A dropped connection shouldn't leave a trade unprotected. So the stock bot runs once before the session and hands Interactive Brokers everything it needs: a market-on-open entry, an ATR-based stop and a limit sell that wakes up in the last minute, linked so that one exit cancels the other. The orders live on the broker's servers, not on my machine.</p>
             </div>
             <div>
               <h4>Built to fail closed</h4>
-              <p>A guard refuses to trade unless the session is provably a paper account, and it has no off switch. Order and position state lives in SQLite, a test suite pins down the strategy's behaviour, and the bot runs as a Linux daemon woken daily by <code>rtcwake</code>.</p>
+              <p>A guard refuses to trade unless the broker's session is provably a demo account, and it has no off switch. A test suite pins down how each strategy behaves. Everything runs on an always-on Linux laptop, where <code>cron</code> starts the daily stock run and refreshes the demo figures below.</p>
             </div>
           </div>
           <div class="strategies" id="strategies">
             <h4>Strategies on trial</h4>
-            <p>The bot now covers three strategies. Each one has a backtest with trading costs included, and then has to prove itself in a demo. None of these backtests kept unseen years aside for a final check, so the demo is the only clean test. The losing one is here too.</p>
+            <p>Each strategy has a backtest with trading costs included, and then has to prove itself in a demo. None of these backtests kept unseen years aside for a final check, so the demo is the only clean test. The losing one is here too.</p>
             <div class="strategy-grid">
               <section class="strategy">
                 <h5>S&amp;P 500 stocks</h5>
@@ -141,7 +141,7 @@
             </details>
           </div>
           <ul class="chips">
-            <li>Python</li><li>asyncio</li><li>ib_async</li><li>SQLite</li><li>Backtesting</li><li>Linux</li>
+            <li>Python</li><li>asyncio</li><li>ib_async</li><li>cTrader Open API</li><li>SQLite</li><li>Backtesting</li><li>Linux</li>
           </ul>
           <p class="fineprint">Demo accounts only, no real money. Backtests don't predict future returns, and this isn't financial advice.</p>
         </article>
