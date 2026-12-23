@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2026-12-23">
+  <link rel="stylesheet" href="styles.css?v=2026-12-23b">
 </head>
 <body>
   <div class="wash" aria-hidden="true"></div>
@@ -86,7 +86,7 @@
               <p>A guard refuses to trade unless the session is provably a paper account, and it has no off switch. Order and position state lives in SQLite, a test suite pins down the strategy's behaviour, and the bot runs as a Linux daemon woken daily by <code>rtcwake</code>.</p>
             </div>
           </div>
-          <div class="strategies" id="strategies" data-version="2026-12-23">
+          <div class="strategies" id="strategies">
             <h4>Strategies on trial</h4>
             <p>The bot now covers three strategies. Each one has a backtest with trading costs included, and then has to prove itself in a demo. None of these backtests kept unseen years aside for a final check, so the demo is the only clean test. The losing one is here too.</p>
             <div class="strategy-grid">
@@ -99,9 +99,10 @@
                 <dl class="stats"><div><dt>Per year</dt><dd>−15.6%</dd></div><div><dt>Worst drop</dt><dd>73.3%</dd></div><div><dt>Since 2025</dt><dd>−34.4%</dd></div></dl>
                 <p class="chart-note">Jan 2020 – Nov 2026, $10,000. Year-end balances only.</p>
                 <div class="demo">
-                  <p class="chart-title"><span class="key key-demo"></span>Demo, change since 12 Nov</p>
-                  <div class="chart chart-demo" data-chart="stocks" data-series="demo" role="img" aria-label="Line chart of the paper account from 12 November to 23 December 2026. It ends down 2.5%."></div>
-                  <p class="chart-note"><b>−2.5%</b> by 23 Dec 2026, mostly under earlier versions of the rules. The current version started on 22 Dec and has no closed trades yet.</p>
+                  <p class="chart-title"><span class="key key-demo"></span>Demo, change since the start</p>
+                  <div class="chart chart-demo" data-chart="stocks" data-series="demo" role="img" aria-label="Line chart of the paper account since 12 November 2026."></div>
+                  <p class="chart-note" data-demo-result="stocks" hidden></p>
+                  <p class="chart-note">Running since 12 Nov 2026. Until 22 Dec it used earlier versions of the rules.</p>
                 </div>
               </section>
               <section class="strategy">
@@ -113,8 +114,10 @@
                 <dl class="stats"><div><dt>Per year</dt><dd>+15.4%</dd></div><div><dt>Worst drop</dt><dd>20.4%</dd></div><div><dt>Since 2025</dt><dd>−11.6%</dd></div></dl>
                 <p class="chart-note">Aug 2018 – Dec 2026, €1,000. Holding bitcoin made more, but fell 73.6% at its worst.</p>
                 <div class="demo">
-                  <p class="chart-title"><span class="key key-demo"></span>Demo</p>
-                  <p class="chart-note">Started on 23 Dec 2026, so there is no curve to show yet.</p>
+                  <p class="chart-title"><span class="key key-demo"></span>Demo, change since the start</p>
+                  <div class="chart chart-demo" data-chart="bitcoin" data-series="demo" role="img" aria-label="Line chart of the simulated bitcoin account since 23 December 2026."></div>
+                  <p class="chart-note" data-demo-result="bitcoin" hidden></p>
+                  <p class="chart-note">Running since 23 Dec 2026.</p>
                 </div>
               </section>
               <section class="strategy">
@@ -393,6 +396,6 @@
   <!-- Bump ?v= when these files change, so returning visitors skip their cached copy -->
   <script src="main.js?v=2026-11-04" defer></script>
   <script src="thesis-flow.js?v=2026-11-04e" defer></script>
-  <script src="strategy-charts.js?v=2026-12-23" defer></script>
+  <script src="strategy-charts.js?v=2026-12-23b" defer></script>
 </body>
 </html>
