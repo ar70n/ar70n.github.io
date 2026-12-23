@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2026-11-04e">
+  <link rel="stylesheet" href="styles.css?v=2026-12-23">
 </head>
 <body>
   <div class="wash" aria-hidden="true"></div>
@@ -86,10 +86,61 @@
               <p>A guard refuses to trade unless the session is provably a paper account, and it has no off switch. Order and position state lives in SQLite, a test suite pins down the strategy's behaviour, and the bot runs as a Linux daemon woken daily by <code>rtcwake</code>.</p>
             </div>
           </div>
+          <div class="strategies" id="strategies" data-version="2026-12-23">
+            <h4>Strategies on trial</h4>
+            <p>The bot now covers three strategies. Each one has a backtest with trading costs included, and then has to prove itself in a demo. None of these backtests kept unseen years aside for a final check, so the demo is the only clean test. The losing one is here too.</p>
+            <div class="strategy-grid">
+              <section class="strategy">
+                <h5>S&amp;P 500 stocks</h5>
+                <p class="status live">Paper trading</p>
+                <p class="rule">Buys sharp dips in stocks that have just broken out to new highs.</p>
+                <p class="chart-title"><span class="key key-backtest"></span>Backtest, change since the start</p>
+                <div class="chart" data-chart="stocks" role="img" aria-label="Line chart of the S&amp;P 500 stocks backtest, January 2020 to November 2026. It loses money almost every year and ends down 69%."></div>
+                <dl class="stats"><div><dt>Per year</dt><dd>−15.6%</dd></div><div><dt>Worst drop</dt><dd>73.3%</dd></div><div><dt>Since 2025</dt><dd>−34.4%</dd></div></dl>
+                <p class="chart-note">Jan 2020 – Nov 2026, $10,000. Year-end balances only.</p>
+                <div class="demo">
+                  <p class="chart-title"><span class="key key-demo"></span>Demo, change since 12 Nov</p>
+                  <div class="chart chart-demo" data-chart="stocks" data-series="demo" role="img" aria-label="Line chart of the paper account from 12 November to 23 December 2026. It ends down 2.5%."></div>
+                  <p class="chart-note"><b>−2.5%</b> by 23 Dec 2026, mostly under earlier versions of the rules. The current version started on 22 Dec and has no closed trades yet.</p>
+                </div>
+              </section>
+              <section class="strategy">
+                <h5>Bitcoin trend</h5>
+                <p class="status live">Simulated on live prices</p>
+                <p class="rule">Follows the trend over nine time spans and holds less when the price gets volatile.</p>
+                <p class="chart-title"><span class="key key-backtest"></span>Backtest, change since the start</p>
+                <div class="chart" data-chart="bitcoin" role="img" aria-label="Line chart of the bitcoin trend backtest, August 2018 to December 2026. It ends up 231%, with little progress since early 2025."></div>
+                <dl class="stats"><div><dt>Per year</dt><dd>+15.4%</dd></div><div><dt>Worst drop</dt><dd>20.4%</dd></div><div><dt>Since 2025</dt><dd>−11.6%</dd></div></dl>
+                <p class="chart-note">Aug 2018 – Dec 2026, €1,000. Holding bitcoin made more, but fell 73.6% at its worst.</p>
+                <div class="demo">
+                  <p class="chart-title"><span class="key key-demo"></span>Demo</p>
+                  <p class="chart-note">Started on 23 Dec 2026, so there is no curve to show yet.</p>
+                </div>
+              </section>
+              <section class="strategy">
+                <h5>Dollar–yen breakout</h5>
+                <p class="status ">Demo not started</p>
+                <p class="rule">Trades the break of a quiet Asian session, one trade a night at most.</p>
+                <p class="chart-title"><span class="key key-backtest"></span>Backtest, change since the start</p>
+                <div class="chart" data-chart="usdjpy" role="img" aria-label="Line chart of the dollar–yen breakout backtest, January 2016 to November 2026. It ends up 267%, with most of the gain after 2020."></div>
+                <dl class="stats"><div><dt>Per year</dt><dd>+12.7%</dd></div><div><dt>Worst drop</dt><dd>20.2%</dd></div><div><dt>Since 2025</dt><dd>+66.7%</dd></div></dl>
+                <p class="chart-note">Jan 2016 – Nov 2026, €1,000. Without its 30 best trades out of 1,194, it loses money.</p>
+                <div class="demo">
+                  <p class="chart-title"><span class="key key-demo"></span>Demo</p>
+                  <p class="chart-note">Written and tested. It starts once the broker approves API access.</p>
+                </div>
+              </section>
+            </div>
+            <details class="year-table">
+              <summary>Backtest results by year</summary>
+              <div class="table-scroll"><table></table></div>
+              <p class="chart-note">First and last years are partial: stocks start in January 2020, bitcoin in August 2018 and dollar–yen in January 2016.</p>
+            </details>
+          </div>
           <ul class="chips">
             <li>Python</li><li>asyncio</li><li>ib_async</li><li>SQLite</li><li>Backtesting</li><li>Linux</li>
           </ul>
-          <p class="fineprint">Paper trading only. I make no claims about returns, and this isn't financial advice.</p>
+          <p class="fineprint">Demo accounts only, no real money. Backtests don't predict future returns, and this isn't financial advice.</p>
         </article>
 
         <article class="card project ink thesis">
@@ -342,5 +393,6 @@
   <!-- Bump ?v= when these files change, so returning visitors skip their cached copy -->
   <script src="main.js?v=2026-11-04" defer></script>
   <script src="thesis-flow.js?v=2026-11-04e" defer></script>
+  <script src="strategy-charts.js?v=2026-12-23" defer></script>
 </body>
 </html>
