@@ -162,7 +162,7 @@
             </div>
             <div>
               <h4>Built to fail closed</h4>
-              <p>A guard refuses to trade unless the broker's session is provably a demo account, and it has no off switch. A test suite pins down how each strategy behaves. Everything runs on an always-on Linux laptop, where <code>cron</code> starts the daily stock run and refreshes the demo figures below.</p>
+              <p>A guard refuses to trade unless the broker's session is provably a demo account, and it has no off switch. A test suite pins down how each strategy behaves. Everything runs on an always-on Linux laptop, where <code>cron</code> starts the daily stock run and the overnight dollar–yen bot, and refreshes the demo figures below.</p>
             </div>
           </div>
           <div class="strategies" id="strategies">
@@ -201,15 +201,17 @@
               </section>
               <section class="strategy">
                 <h5>Dollar–yen breakout</h5>
-                <p class="status ">Demo not started</p>
+                <p class="status live">Demo trading</p>
                 <p class="rule">Trades the break of a quiet Asian session, one trade a night at most.</p>
                 <p class="chart-title"><span class="key key-backtest"></span>Backtest, change since the start</p>
                 <div class="chart" data-chart="usdjpy" role="img" aria-label="Line chart of the dollar–yen breakout backtest, January 2016 to November 2026. It ends up 267%, with most of the gain after 2020."></div>
                 <dl class="stats"><div><dt>Per year</dt><dd>+12.7%</dd></div><div><dt>Worst drop</dt><dd>20.2%</dd></div><div><dt>Since 2025</dt><dd>+66.7%</dd></div></dl>
                 <p class="chart-note">Jan 2016 – Nov 2026, €1,000. Without its 30 best trades out of 1,194, it loses money.</p>
                 <div class="demo">
-                  <p class="chart-title"><span class="key key-demo"></span>Demo</p>
-                  <p class="chart-note">Written and tested. It starts once the broker approves API access.</p>
+                  <p class="chart-title"><span class="key key-demo"></span>Demo, change since the start</p>
+                  <div class="chart chart-demo" data-chart="usdjpy" data-series="demo" role="img" aria-label="Line chart of the dollar–yen demo account since 27 December 2026."></div>
+                  <p class="chart-note" data-demo-result="usdjpy" hidden></p>
+                  <p class="chart-note">First night: 27 Dec 2026.</p>
                 </div>
               </section>
             </div>
