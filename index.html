@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2026-12-25r">
+  <link rel="stylesheet" href="styles.css?v=2026-12-25s">
 </head>
 <body>
   <div class="wash" aria-hidden="true"></div>
@@ -154,11 +154,11 @@
             <a class="ext" href="https://github.com/ar70n/trading-bot" rel="noopener">Source on GitHub ↗</a>
           </div>
           <h3>Systematic trading <em>bot</em></h3>
-          <p>A Python bot that puts five strategies on trial, across stocks, currencies, gold and bitcoin, always with demo money. The ideas come from published work; the stock strategy, for instance, is Critical Trading's, ported from AmiBroker's AFL. My part, with AI-assisted tools, is putting them to the test and making them run safely.</p>
+          <p>A Python bot that puts four strategies on trial, across the S&amp;P 500, currencies, gold and bitcoin, always with demo money. The ideas come from published work; the first one, for stocks, was Critical Trading's, ported from AmiBroker's AFL. My part, with AI-assisted tools, is putting them to the test and making them run safely.</p>
           <div class="columns">
             <div>
               <h4>The design problem</h4>
-              <p>A dropped connection shouldn't leave a trade unprotected. So the stock bot runs once before the session and hands Interactive Brokers everything it needs: a market-on-open entry, an ATR-based stop and a limit sell that wakes up in the last minute, linked so that one exit cancels the other. The orders live on the broker's servers, not on my machine.</p>
+              <p>A dropped connection shouldn't leave a trade unprotected. So the first strategy, now retired, ran once before the session and handed Interactive Brokers everything it needed: a market-on-open entry, an ATR-based stop and a limit sell that woke up in the last minute, linked so that one exit cancelled the other. The orders lived on the broker's servers, not on my machine.</p>
             </div>
             <div>
               <h4>Built to fail closed</h4>
@@ -169,20 +169,20 @@
             <h4>From idea to demo</h4>
             <p>A trading idea can look great until you add costs and test it on years it hasn’t seen. Every idea here goes through that filter, and I publish the ones that fail too.</p>
             <ol class="funnel">
-              <li><strong>16</strong><span>ideas backtested, in about 120 versions</span><div class="dots" aria-hidden="true"><i class="live"></i><i class="live"></i><i class="live"></i><i class="live"></i><i class="live"></i><i class="bench"></i><i class="bench"></i><i class="bench"></i><i class="bench"></i><i class="bench"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i></div></li>
-              <li><strong>10</strong><span>not ruled out</span><div class="dots" aria-hidden="true"><i class="live"></i><i class="live"></i><i class="live"></i><i class="live"></i><i class="live"></i><i class="bench"></i><i class="bench"></i><i class="bench"></i><i class="bench"></i><i class="bench"></i></div></li>
-              <li><strong>5</strong><span>in a demo</span><div class="dots" aria-hidden="true"><i class="live"></i><i class="live"></i><i class="live"></i><i class="live"></i><i class="live"></i></div></li>
+              <li><strong>18</strong><span>ideas backtested, in over 120 versions</span><div class="dots" aria-hidden="true"><i class="live"></i><i class="live"></i><i class="live"></i><i class="live"></i><i class="bench"></i><i class="bench"></i><i class="bench"></i><i class="bench"></i><i class="bench"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i></div></li>
+              <li><strong>9</strong><span>not ruled out</span><div class="dots" aria-hidden="true"><i class="live"></i><i class="live"></i><i class="live"></i><i class="live"></i><i class="bench"></i><i class="bench"></i><i class="bench"></i><i class="bench"></i><i class="bench"></i></div></li>
+              <li><strong>4</strong><span>in a demo</span><div class="dots" aria-hidden="true"><i class="live"></i><i class="live"></i><i class="live"></i><i class="live"></i></div></li>
               <li><strong>0</strong><span>trading real money</span><div class="dots" aria-hidden="true"></div></li>
             </ol>
 
             <h4>The race</h4>
-            <p>All five start level on 28 December 2026. The finish line is the first day all five can get a verdict, which takes at least three months and 20 closed trades. The chart updates every day.</p>
+            <p>All four start level on 28 December 2026. The finish line is the first day all four can get a verdict, which takes at least three months and 20 closed trades. The chart updates every day.</p>
             <div class="race">
-              <div class="chart race-chart" role="img" aria-label="Line chart comparing the five demos since 28 December 2026. The list beside it gives the latest figures."></div>
+              <div class="chart race-chart" role="img" aria-label="Line chart comparing the four demos since 28 December 2026. The list beside it gives the latest figures."></div>
               <div class="board"><p class="board-date"></p><ol></ol></div>
             </div>
 
-            <h4>The five in the demo</h4>
+            <h4>The four in the demo</h4>
             <p>Open one to see its backtest and its weak spot. The shaded stretch marks the most recent years, which count most.</p>
             <div class="entries">
               <details class="entry" data-id="goldbtc" data-start="2026-12-28" data-recent="2024-01-01">
@@ -273,28 +273,6 @@
                   </div>
                 </div>
               </details>
-              <details class="entry" data-id="stocks" data-start="2026-12-22" data-recent="2020-01-01">
-                <summary>
-                  <span class="entry-name"><i class="swatch"></i>S&amp;P 500 stocks</span>
-                  <span class="entry-rule">Buys sharp dips in stocks that have just broken out to new highs.</span>
-                  <span class="spark" aria-hidden="true"></span>
-                  <span class="entry-status"><span class="verdict bad">Loses in recent years</span><span class="demo-day"></span></span>
-                </summary>
-                <div class="entry-detail">
-                  <div>
-                    <p class="chart-title">Backtest after costs, change since the start</p>
-                    <div class="chart backtest-chart" role="img" aria-label="Line chart of the S&amp;P 500 stocks backtest. The table beside it gives the main figures."></div>
-                  </div>
-                  <div>
-                    <table class="figures">
-                      <thead><tr><td></td><th scope="col">Per year</th><th scope="col">Worst drop</th><th scope="col">Won per 1 lost</th></tr></thead>
-                      <tbody><tr><th scope="row">Before<small>1999 – 2019</small></th><td>not tested</td><td>–</td><td>–</td></tr><tr><th scope="row">Recent years<small>2020 – Nov 2026</small></th><td>−15.6%</td><td>73.3%</td><td>0.80</td></tr></tbody>
-                    </table>
-                    <p class="catch"><b>The weak spot.</b> It loses money once costs are counted. It was the first strategy the bot ran, and whether it stays in the demo is still an open question.</p>
-                    <p class="chart-note demo-note" hidden></p>
-                  </div>
-                </div>
-              </details>
             </div>
             <details class="year-table">
               <summary>Backtest results by year</summary>
@@ -304,14 +282,17 @@
 
             <div class="drawers">
               <details class="drawer">
-                <summary><span class="drawer-name">The graveyard</span><span class="tombs" aria-hidden="true"><i class="tomb"></i><i class="tomb"></i><i class="tomb"></i><i class="tomb"></i><i class="tomb"></i><i class="tomb"></i></span><span class="drawer-note">Six ideas that didn’t make it</span></summary>
+                <summary><span class="drawer-name">The graveyard</span><span class="tombs" aria-hidden="true"><i class="tomb"></i><i class="tomb"></i><i class="tomb"></i><i class="tomb"></i><i class="tomb"></i><i class="tomb"></i><i class="tomb"></i><i class="tomb"></i><i class="tomb"></i></span><span class="drawer-note">Nine ideas that didn’t make it</span></summary>
                 <ul class="graves">
+                  <li><i class="tomb" aria-hidden="true"></i><h5>S&amp;P 500 stocks</h5><p>The bot’s first. Pulled from the demo: −15.6% a year since 2020.</p></li>
                   <li><i class="tomb" aria-hidden="true"></i><h5>Nasdaq’s first five minutes</h5><p>Killed by costs: from +23.2% to −3.7% a year.</p></li>
                   <li><i class="tomb" aria-hidden="true"></i><h5>EMA 9 × VWAP cross</h5><p>Killed by costs: from +13.8% to −5.8% a year.</p></li>
                   <li><i class="tomb" aria-hidden="true"></i><h5>Nasdaq pre-market box</h5><p>Killed by costs: just 1.04 won per 1 lost.</p></li>
                   <li><i class="tomb" aria-hidden="true"></i><h5>Nasdaq on Mondays</h5><p>Never worked: a loss even with free trading.</p></li>
                   <li><i class="tomb" aria-hidden="true"></i><h5>Gold morning star</h5><p>Never worked: three versions, three losses.</p></li>
                   <li><i class="tomb" aria-hidden="true"></i><h5>SMT and fair value gaps</h5><p>Failed the exam, losing 1.1% a year.</p></li>
+                  <li><i class="tomb" aria-hidden="true"></i><h5>Euro–dollar by the hour</h5><p>Failed the exam: from +8.6% to −3.4% a year.</p></li>
+                  <li><i class="tomb" aria-hidden="true"></i><h5>After the Tokyo fix</h5><p>Killed by costs: from +4.8% to −0.6% a year.</p></li>
                 </ul>
               </details>
               <details class="drawer">
@@ -583,6 +564,6 @@
   <script src="main.js?v=2026-11-04" defer></script>
   <script src="thesis-flow.js?v=2026-11-04e" defer></script>
   <script src="stop-demo.js?v=2026-12-23" defer></script>
-  <script src="strategy-charts.js?v=2026-12-25r" defer></script>
+  <script src="strategy-charts.js?v=2026-12-25s" defer></script>
 </body>
 </html>
