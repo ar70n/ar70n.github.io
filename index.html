@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2026-12-23d">
+  <link rel="stylesheet" href="styles.css?v=2026-12-25r">
 </head>
 <body>
   <div class="wash" aria-hidden="true"></div>
@@ -154,7 +154,7 @@
             <a class="ext" href="https://github.com/ar70n/trading-bot" rel="noopener">Source on GitHub ↗</a>
           </div>
           <h3>Systematic trading <em>bot</em></h3>
-          <p>A Python bot that puts three strategies on trial, in US stocks, bitcoin and the dollar–yen exchange rate, always with demo money. The ideas come from published work; the stock strategy, for instance, is Critical Trading's, ported from AmiBroker's AFL. My part, with AI-assisted tools, is putting them to the test and making them run safely.</p>
+          <p>A Python bot that puts five strategies on trial, across stocks, currencies, gold and bitcoin, always with demo money. The ideas come from published work; the stock strategy, for instance, is Critical Trading's, ported from AmiBroker's AFL. My part, with AI-assisted tools, is putting them to the test and making them run safely.</p>
           <div class="columns">
             <div>
               <h4>The design problem</h4>
@@ -162,64 +162,157 @@
             </div>
             <div>
               <h4>Built to fail closed</h4>
-              <p>A guard refuses to trade unless the broker's session is provably a demo account, and it has no off switch. A test suite pins down how each strategy behaves. Everything runs on an always-on Linux laptop, where <code>cron</code> starts the daily stock run and the overnight dollar–yen bot, and refreshes the demo figures below.</p>
+              <p>A guard refuses to trade unless the broker's session is provably a demo account, and it has no off switch. A test suite pins down how each strategy behaves. Everything runs on an always-on Linux laptop, where <code>cron</code> starts each strategy on schedule and refreshes the demo figures below.</p>
             </div>
           </div>
           <div class="strategies" id="strategies">
-            <h4>Strategies on trial</h4>
-            <p>Each strategy has a backtest with trading costs included, and then has to prove itself in a demo. None of these backtests kept unseen years aside for a final check, so the demo is the only clean test. The losing one is here too.</p>
-            <div class="strategy-grid">
-              <section class="strategy">
-                <h5>S&amp;P 500 stocks</h5>
-                <p class="status live">Paper trading</p>
-                <p class="rule">Buys sharp dips in stocks that have just broken out to new highs.</p>
-                <p class="chart-title"><span class="key key-backtest"></span>Backtest, change since the start</p>
-                <div class="chart" data-chart="stocks" role="img" aria-label="Line chart of the S&amp;P 500 stocks backtest, January 2020 to November 2026. It loses money almost every year and ends down 69%."></div>
-                <dl class="stats"><div><dt>Per year</dt><dd>−15.6%</dd></div><div><dt>Worst drop</dt><dd>73.3%</dd></div><div><dt>Since 2025</dt><dd>−34.4%</dd></div></dl>
-                <p class="chart-note">Jan 2020 – Nov 2026, $10,000. Year-end balances only.</p>
-                <div class="demo">
-                  <p class="chart-title"><span class="key key-demo"></span>Demo, change since the start</p>
-                  <div class="chart chart-demo" data-chart="stocks" data-series="demo" role="img" aria-label="Line chart of the paper account since 12 November 2026."></div>
-                  <p class="chart-note" data-demo-result="stocks" hidden></p>
-                  <p class="chart-note">Running since 12 Nov 2026. Until 22 Dec it used earlier versions of the rules.</p>
+            <h4>From idea to demo</h4>
+            <p>A trading idea can look great until you add costs and test it on years it hasn’t seen. Every idea here goes through that filter, and I publish the ones that fail too.</p>
+            <ol class="funnel">
+              <li><strong>16</strong><span>ideas backtested, in about 120 versions</span><div class="dots" aria-hidden="true"><i class="live"></i><i class="live"></i><i class="live"></i><i class="live"></i><i class="live"></i><i class="bench"></i><i class="bench"></i><i class="bench"></i><i class="bench"></i><i class="bench"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i></div></li>
+              <li><strong>10</strong><span>not ruled out</span><div class="dots" aria-hidden="true"><i class="live"></i><i class="live"></i><i class="live"></i><i class="live"></i><i class="live"></i><i class="bench"></i><i class="bench"></i><i class="bench"></i><i class="bench"></i><i class="bench"></i></div></li>
+              <li><strong>5</strong><span>in a demo</span><div class="dots" aria-hidden="true"><i class="live"></i><i class="live"></i><i class="live"></i><i class="live"></i><i class="live"></i></div></li>
+              <li><strong>0</strong><span>trading real money</span><div class="dots" aria-hidden="true"></div></li>
+            </ol>
+
+            <h4>The race</h4>
+            <p>All five start level on 28 December 2026. The finish line is the first day all five can get a verdict, which takes at least three months and 20 closed trades. The chart updates every day.</p>
+            <div class="race">
+              <div class="chart race-chart" role="img" aria-label="Line chart comparing the five demos since 28 December 2026. The list beside it gives the latest figures."></div>
+              <div class="board"><p class="board-date"></p><ol></ol></div>
+            </div>
+
+            <h4>The five in the demo</h4>
+            <p>Open one to see its backtest and its weak spot. The shaded stretch marks the most recent years, which count most.</p>
+            <div class="entries">
+              <details class="entry" data-id="goldbtc" data-start="2026-12-28" data-recent="2024-01-01">
+                <summary>
+                  <span class="entry-name"><i class="swatch"></i>Gold–bitcoin rotation</span>
+                  <span class="entry-rule">Holds whichever of the two has risen more in recent weeks, or cash when neither has.</span>
+                  <span class="spark" aria-hidden="true"></span>
+                  <span class="entry-status"><span class="verdict ok">Passed on years kept aside</span><span class="demo-day"></span></span>
+                </summary>
+                <div class="entry-detail">
+                  <div>
+                    <p class="chart-title">Backtest after costs, change since the start</p>
+                    <div class="chart backtest-chart" role="img" aria-label="Line chart of the Gold–bitcoin rotation backtest. The table beside it gives the main figures."></div>
+                  </div>
+                  <div>
+                    <table class="figures">
+                      <thead><tr><td></td><th scope="col">Per year</th><th scope="col">Worst drop</th><th scope="col">Won per 1 lost</th></tr></thead>
+                      <tbody><tr><th scope="row">Study years<small>2014 – 2023</small></th><td>+23.1%</td><td>26.4%</td><td>4.96</td></tr><tr><th scope="row">Kept aside<small>2024 – Nov 2026</small></th><td>+23.9%</td><td>14.3%</td><td>6.14</td></tr></tbody>
+                    </table>
+                    <p class="catch"><b>The weak spot.</b> In the years kept aside it earned no more than simply holding gold, though its worst drop was smaller. Without its 3 best trades out of 20, almost nothing is left. I already knew those bitcoin years from another test.</p>
+                    <p class="chart-note demo-note" hidden></p>
+                  </div>
                 </div>
-              </section>
-              <section class="strategy">
-                <h5>Bitcoin trend</h5>
-                <p class="status live">Simulated on live prices</p>
-                <p class="rule">Follows the trend over nine time spans and holds less when the price gets volatile.</p>
-                <p class="chart-title"><span class="key key-backtest"></span>Backtest, change since the start</p>
-                <div class="chart" data-chart="bitcoin" role="img" aria-label="Line chart of the bitcoin trend backtest, August 2018 to December 2026. It ends up 231%, with little progress since early 2025."></div>
-                <dl class="stats"><div><dt>Per year</dt><dd>+15.4%</dd></div><div><dt>Worst drop</dt><dd>20.4%</dd></div><div><dt>Since 2025</dt><dd>−11.6%</dd></div></dl>
-                <p class="chart-note">Aug 2018 – Dec 2026, €1,000. Holding bitcoin made more, but fell 73.6% at its worst.</p>
-                <div class="demo">
-                  <p class="chart-title"><span class="key key-demo"></span>Demo, change since the start</p>
-                  <div class="chart chart-demo" data-chart="bitcoin" data-series="demo" role="img" aria-label="Line chart of the simulated bitcoin account since 23 December 2026."></div>
-                  <p class="chart-note" data-demo-result="bitcoin" hidden></p>
-                  <p class="chart-note">Running since 23 Dec 2026.</p>
+              </details>
+              <details class="entry" data-id="sp500" data-start="2026-12-28" data-recent="2020-01-01">
+                <summary>
+                  <span class="entry-name"><i class="swatch"></i>S&amp;P 500 weak closes</span>
+                  <span class="entry-rule">Buys when the index closes near its low of the day and sells once it recovers.</span>
+                  <span class="spark" aria-hidden="true"></span>
+                  <span class="entry-status"><span class="verdict seen">Passed as one of three indices</span><span class="demo-day"></span></span>
+                </summary>
+                <div class="entry-detail">
+                  <div>
+                    <p class="chart-title">Backtest after costs, change since the start</p>
+                    <div class="chart backtest-chart" role="img" aria-label="Line chart of the S&amp;P 500 weak closes backtest. The table beside it gives the main figures."></div>
+                  </div>
+                  <div>
+                    <table class="figures">
+                      <thead><tr><td></td><th scope="col">Per year</th><th scope="col">Worst drop</th><th scope="col">Won per 1 lost</th></tr></thead>
+                      <tbody><tr><th scope="row">Study years<small>1999 – 2019</small></th><td>+4.0%</td><td>22.3%</td><td>1.27</td></tr><tr><th scope="row">Kept aside<small>2020 – Mar 2026</small></th><td>+9.1%</td><td>11.9%</td><td>1.58</td></tr></tbody>
+                    </table>
+                    <p class="catch"><b>The weak spot.</b> The version that sat the exam traded three indices. Only the S&amp;P 500 fits a €1,000 account, and I made that cut with the results already in view. The demo invests about 0.69 times the account, so expect smaller swings than here.</p>
+                    <p class="chart-note demo-note" hidden></p>
+                  </div>
                 </div>
-              </section>
-              <section class="strategy">
-                <h5>Dollar–yen breakout</h5>
-                <p class="status live">Demo trading</p>
-                <p class="rule">Trades the break of a quiet Asian session, one trade a night at most.</p>
-                <p class="chart-title"><span class="key key-backtest"></span>Backtest, change since the start</p>
-                <div class="chart" data-chart="usdjpy" role="img" aria-label="Line chart of the dollar–yen breakout backtest, January 2016 to November 2026. It ends up 267%, with most of the gain after 2020."></div>
-                <dl class="stats"><div><dt>Per year</dt><dd>+12.7%</dd></div><div><dt>Worst drop</dt><dd>20.2%</dd></div><div><dt>Since 2025</dt><dd>+66.7%</dd></div></dl>
-                <p class="chart-note">Jan 2016 – Nov 2026, €1,000. Without its 30 best trades out of 1,194, it loses money.</p>
-                <div class="demo">
-                  <p class="chart-title"><span class="key key-demo"></span>Demo, change since the start</p>
-                  <div class="chart chart-demo" data-chart="usdjpy" data-series="demo" role="img" aria-label="Line chart of the dollar–yen demo account since 27 December 2026."></div>
-                  <p class="chart-note" data-demo-result="usdjpy" hidden></p>
-                  <p class="chart-note">First night: 27 Dec 2026.</p>
+              </details>
+              <details class="entry" data-id="usdjpy" data-start="2026-12-27" data-recent="2024-01-01">
+                <summary>
+                  <span class="entry-name"><i class="swatch"></i>Dollar–yen breakout</span>
+                  <span class="entry-rule">Trades the break of a quiet Asian session, one trade a night at most.</span>
+                  <span class="spark" aria-hidden="true"></span>
+                  <span class="entry-status"><span class="verdict seen">Good recent years, but already seen</span><span class="demo-day"></span></span>
+                </summary>
+                <div class="entry-detail">
+                  <div>
+                    <p class="chart-title">Backtest after costs, change since the start</p>
+                    <div class="chart backtest-chart" role="img" aria-label="Line chart of the Dollar–yen breakout backtest. The table beside it gives the main figures."></div>
+                  </div>
+                  <div>
+                    <table class="figures">
+                      <thead><tr><td></td><th scope="col">Per year</th><th scope="col">Worst drop</th><th scope="col">Won per 1 lost</th></tr></thead>
+                      <tbody><tr><th scope="row">Before<small>2016 – 2023</small></th><td>+8.9%</td><td>20.2%</td><td>1.19</td></tr><tr><th scope="row">Recent years<small>2024 – Nov 2026</small></th><td>+24.2%</td><td>15.0%</td><td>1.43</td></tr></tbody>
+                    </table>
+                    <p class="catch"><b>The weak spot.</b> Without its 30 best trades out of 1,194, it loses money. It also depends on orders filling close to the price asked, which only a demo can show.</p>
+                    <p class="chart-note demo-note" hidden></p>
+                  </div>
                 </div>
-              </section>
+              </details>
+              <details class="entry" data-id="bitcoin" data-start="2026-12-23" data-recent="2025-01-01">
+                <summary>
+                  <span class="entry-name"><i class="swatch"></i>Bitcoin trend</span>
+                  <span class="entry-rule">Follows the trend over nine time spans and holds less when the price gets volatile.</span>
+                  <span class="spark" aria-hidden="true"></span>
+                  <span class="entry-status"><span class="verdict bad">Loses in recent years</span><span class="demo-day"></span></span>
+                </summary>
+                <div class="entry-detail">
+                  <div>
+                    <p class="chart-title">Backtest after costs, change since the start</p>
+                    <div class="chart backtest-chart" role="img" aria-label="Line chart of the Bitcoin trend backtest. The table beside it gives the main figures."></div>
+                  </div>
+                  <div>
+                    <table class="figures">
+                      <thead><tr><td></td><th scope="col">Per year</th><th scope="col">Worst drop</th><th scope="col">Won per 1 lost</th></tr></thead>
+                      <tbody><tr><th scope="row">Before<small>2018 – 2024</small></th><td>+23.0%</td><td>20.4%</td><td>11.8</td></tr><tr><th scope="row">Recent years<small>2025 – Dec 2026</small></th><td>−6.4%</td><td>16.5%</td><td>0.17</td></tr></tbody>
+                    </table>
+                    <p class="catch"><b>The weak spot.</b> Over the whole period, holding bitcoin made more, but it fell 73.6% at its worst. The demo is simulated on live prices, with no orders sent.</p>
+                    <p class="chart-note demo-note" hidden></p>
+                  </div>
+                </div>
+              </details>
+              <details class="entry" data-id="stocks" data-start="2026-12-22" data-recent="2020-01-01">
+                <summary>
+                  <span class="entry-name"><i class="swatch"></i>S&amp;P 500 stocks</span>
+                  <span class="entry-rule">Buys sharp dips in stocks that have just broken out to new highs.</span>
+                  <span class="spark" aria-hidden="true"></span>
+                  <span class="entry-status"><span class="verdict bad">Loses in recent years</span><span class="demo-day"></span></span>
+                </summary>
+                <div class="entry-detail">
+                  <div>
+                    <p class="chart-title">Backtest after costs, change since the start</p>
+                    <div class="chart backtest-chart" role="img" aria-label="Line chart of the S&amp;P 500 stocks backtest. The table beside it gives the main figures."></div>
+                  </div>
+                  <div>
+                    <table class="figures">
+                      <thead><tr><td></td><th scope="col">Per year</th><th scope="col">Worst drop</th><th scope="col">Won per 1 lost</th></tr></thead>
+                      <tbody><tr><th scope="row">Before<small>1999 – 2019</small></th><td>not tested</td><td>–</td><td>–</td></tr><tr><th scope="row">Recent years<small>2020 – Nov 2026</small></th><td>−15.6%</td><td>73.3%</td><td>0.80</td></tr></tbody>
+                    </table>
+                    <p class="catch"><b>The weak spot.</b> It loses money once costs are counted. It was the first strategy the bot ran, and whether it stays in the demo is still an open question.</p>
+                    <p class="chart-note demo-note" hidden></p>
+                  </div>
+                </div>
+              </details>
             </div>
             <details class="year-table">
               <summary>Backtest results by year</summary>
               <div class="table-scroll"><table></table></div>
-              <p class="chart-note">First and last years are partial: stocks start in January 2020, bitcoin in August 2018 and dollar–yen in January 2016.</p>
+              <p class="chart-note">The first and last years may be partial.</p>
             </details>
+
+            <h4>The graveyard</h4>
+            <p>Six ideas that didn’t make it, and what finished them off.</p>
+            <ul class="graves">
+              <li><h5>Nasdaq’s first five minutes</h5><p>Before costs it made 23.2% a year. After them, it lost 3.7%.</p><p class="cause">Killed by costs</p></li>
+              <li><h5>EMA 9 × VWAP cross</h5><p>Its best version made 13.8% a year before costs. After them, it lost 5.8%.</p><p class="cause">Killed by costs</p></li>
+              <li><h5>Nasdaq pre-market box</h5><p>Earned 1.04 for each 1 lost. The bar was 1.10.</p><p class="cause">Killed by costs</p></li>
+              <li><h5>Nasdaq on Mondays</h5><p>Lost money from 1999 to 2019 even with free trading.</p><p class="cause">Never worked</p></li>
+              <li><h5>Gold morning star</h5><p>Three versions, three losses.</p><p class="cause">Never worked</p></li>
+              <li><h5>SMT and fair value gaps</h5><p>Scraped through the study years, then lost 1.1% a year in the ones kept aside.</p><p class="cause">Failed the exam</p></li>
+            </ul>
+            <p class="bench-list"><b>On the bench:</b> Nasdaq noise band (waiting for a broker that fits); S&amp;P 500 rebounds (passed, but earns just 2.8% a year); Euro–yen on payment days (passed, but fading); Nasdaq weak closes (needs about $2,800 per trade); Nasdaq 12-month momentum (no better than holding the index).</p>
           </div>
           <ul class="chips">
             <li>Python</li><li>asyncio</li><li>ib_async</li><li>cTrader Open API</li><li>SQLite</li><li>Backtesting</li><li>Linux</li>
@@ -478,6 +571,6 @@
   <script src="main.js?v=2026-11-04" defer></script>
   <script src="thesis-flow.js?v=2026-11-04e" defer></script>
   <script src="stop-demo.js?v=2026-12-23" defer></script>
-  <script src="strategy-charts.js?v=2026-12-23b" defer></script>
+  <script src="strategy-charts.js?v=2026-12-25r" defer></script>
 </body>
 </html>
