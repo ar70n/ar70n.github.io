@@ -277,7 +277,6 @@ math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; 
 
 /* Trading strategies: charts drawn by strategy-charts.js */
 .strategies {
-  --stocks: #2a78d6;
   --bitcoin: #eda100;
   --usdjpy: #4a3aa7;
   --goldbtc: #008300;
