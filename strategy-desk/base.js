@@ -1,6 +1,6 @@
 /* Formato, cuentas y gráficas del panel. Aquí no se decide ni se guarda nada: solo se dibuja lo que hay en datos.json.
    Lo que se lee en pantalla va en inglés: lo fijo, aquí y en vistas.js; lo que viene de las fichas, en ingles.py. */
-let D, K, mu, cov, redibuja = [];
+let D, K, O, mu, cov, redibuja = []; // K, las claves de la cartera; O, las que están en demo solo en observación
 const V = document.getElementById('v'), tip = document.getElementById('tip');
 
 /* ---------- formato ---------- */
@@ -17,7 +17,7 @@ const corta = f => +f.slice(8) + ' ' + MES[f.slice(5, 7) - 1];
 const fecha = f => corta(f) + ' ' + f.slice(0, 4);
 const dias = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-const color = k => `var(--${k})`;
+const color = k => O.includes(k) ? 'var(--otra)' : `var(--${k})`; // el color es de la cartera: las de observación no lo llevan
 const nombre = k => D.demo[k].n.split(',')[0]; // «Gotobi, euro/yen» se queda en «Gotobi»
 const punto = k => `<i class="p" style="--k:${color(k)}"></i>`;
 const pct = (a, p) => { const i = (a.length - 1) * p, l = Math.floor(i); return a[l] + (a[Math.min(l + 1, a.length - 1)] - a[l]) * (i - l); };
