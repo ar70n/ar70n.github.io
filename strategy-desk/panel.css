@@ -10,7 +10,7 @@ h1{font-weight:600;font-size:clamp(32px,3.7vw,54px);line-height:1.04;letter-spac
 h2{font-weight:600;font-size:20px;line-height:1.2;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
 p{margin:0 0 12px}a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1.5px;text-decoration-color:var(--eje)}a:hover{text-decoration-color:currentColor}
 b{font-weight:600}.no{color:var(--no)}.flojo,.apagado{color:var(--muted)}.nota{color:var(--muted);font-size:14px;margin:12px 0 0}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.espera{padding:60px var(--mg);color:var(--muted)}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}main{outline:0;padding-bottom:72px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}main,main:focus-visible{outline:0}main{padding-bottom:72px}
 .marca img{flex:none}.marca{white-space:nowrap}
 i.p{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--k);margin-right:9px;flex:none}
 
