@@ -61,7 +61,10 @@ const riesgos = (w = igual()) => { const v = varianza(w); return K.map((_, i) =>
 const situa = w => { const s = Math.sqrt(varianza(w) * 52) * 100, m = suma(w.map((x, i) => x * mu[i])) * 5200; return { w, s, m, q: m / s }; };
 const rinde = c => c.anual / c.caida; // ganancia al año por cada punto de la peor caída
 /* de cuánto capital hace falta por la orden mínima del S&P 500 y la comisión mínima de Oro y bitcoin */
-const minimo = (w, l) => { const x = ['sp', 'oro'].map(k => w[K.indexOf(k)]).filter(v => v >= .005); return x.length ? Math.ceil(D.capital / (Math.min(...x) * l) / 100 - 1e-9) * 100 : 0; };
+const minimo = (w, l) => { // [dinero en total, la estrategia que lo obliga, lo que pide ella]
+  const x = K.map((k, i) => [w[i], k, Math.max(D.cap?.estrategias[k]?.minimo ?? 0, ['sp', 'oro'].includes(k) ? D.capital : 0)]).filter(q => q[0] >= .005 && q[2] >= D.capital).map(([v, k, m]) => [Math.ceil(m / (v * l) / 100 - 1e-9) * 100, k, m]);
+  return x.sort((a, b) => b[0] - a[0])[0];
+};
 /* lo que ha puesto cada estrategia en la cartera, en tanto por uno del dinero inicial */
 function aportado(w = igual(), l = 1) { let v = 1; const c = K.map(() => 0), out = K.map(() => []); D.sem.f.forEach((_, i) => { let g = 0; K.forEach((k, j) => { const q = w[j] * l * D.sem[k][i] * v; c[j] += q; g += q; out[j].push(c[j]); }); v += g; }); return out; }
 /* cuánto cambia «rinde» por tener esta estrategia: las de la demo, quitándola; las candidatas, metiéndola */
