@@ -231,49 +231,23 @@ math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; 
 .plain b { font-weight: 600; }
 .more { margin-top: 24px; text-align: center; }
 
-/* mcp-tester: stop-demo.js plays the scene and the HTML holds its final state */
+/* mcp-tester. The replayed bugs live in mcp-fixes/ with their own CSS */
 .tester { padding: 40px; }
 .tester h3 { margin-top: 16px; max-width: 16em; font-size: clamp(2.2rem, 3.8vw, 3.2rem); text-wrap: balance; }
 .tester > p { font-size: 1.1rem; }
 .tester .columns { margin-top: 32px; }
 .tester .columns p { color: #d6d6d0; }
-.stop-demo { margin-top: 30px; padding: 26px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 18px; background: rgba(255, 255, 255, .045); }
-.stop-demo h4, .merged h4 { font-size: 1.35rem; font-weight: 500; letter-spacing: -.02em; }
-.stop-demo figcaption p { max-width: 46em; margin-top: 6px; color: #d6d6d0; }
-.scene { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
-.panel { min-width: 0; padding: 20px; border-radius: 14px; background: rgba(0, 0, 0, .32); }
-.panel-title { color: var(--dark-muted); font-size: .9rem; }
-.you { display: flex; flex-direction: column; align-items: flex-start; background: #f7f6f1; color: var(--ink); }
-.you .panel-title { color: var(--muted); }
-.bubble { align-self: flex-end; max-width: 88%; margin-top: 14px; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: #e4e2d8; font-size: .96rem; line-height: 1.4; }
-.reply { margin-block: 14px 16px; font-size: .96rem; }
-.stop { display: inline-flex; align-items: center; gap: 9px; margin-top: auto; padding: 9px 16px; border: 1px solid var(--ink); border-radius: 999px; background: #fff; font-size: .92rem; transition: transform .15s ease, background .15s ease; }
-.stop b { font-weight: 500; }
-.stop span { width: 10px; height: 10px; border-radius: 2px; background: currentColor; }
-.stop.pressed { background: var(--ink); color: #fff; }
-.stop.press { transform: scale(.92); }
-.files { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 5px; margin-top: 16px; }
-.files i { aspect-ratio: 3 / 4; border-radius: 2px; background: rgba(255, 255, 255, .12); }
-.files .read { background: #cfcfc8; }
-.files .late { background: #ff8a65; }
-.count { margin-top: 16px; font-size: 1.05rem; font-weight: 500; font-variant-numeric: tabular-nums; }
-.verdict { min-height: 1.55em; font-size: .96rem; }
-.before .verdict { color: #ff9b7a; }
-.after .verdict { color: #7fd6a4; }
-.replay { margin-top: 16px; padding: 7px 16px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; background: transparent; color: #f0f0ea; font: 500 .88rem var(--sans); cursor: pointer; }
-.replay:hover { background: rgba(255, 255, 255, .12); }
 .command { margin: 28px 0 0; padding: 16px 18px; overflow-x: auto; border-radius: 12px; background: rgba(0, 0, 0, .34); color: #f0f0ea; font-size: .92rem; }
 .command code { padding: 0; background: none; font-size: 1em; }
-.tester a:focus-visible, .replay:focus-visible, .command:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.merged { margin-top: 36px; }
-.merged ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 28px; margin-top: 18px; }
-.merged li { display: flex; flex-direction: column; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .2); }
-.merged h5 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 1.1rem; font-weight: 500; }
-.merged h5 svg { flex: none; fill: #b996ff; }
-.merged li p { color: #d6d6d0; font-size: .96rem; }
-.merged code { background: rgba(255, 255, 255, .12); }
-.merged .pr-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: auto; padding-top: 12px; color: #f0f0ea; font-weight: 500; }
-.merged-more { max-width: 46em; margin-top: 22px; color: #d6d6d0; font-size: .96rem; }
+.merged { margin-top: 30px; }
+.merged h4 { font-size: 1.35rem; font-weight: 500; letter-spacing: -.02em; }
+.merged ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.merged li a { display: flex; align-items: center; gap: 8px; padding: 8px 15px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 999px; background: rgba(255, 255, 255, .06); font-size: .98rem; text-decoration: none; transition: background .15s; }
+.merged li a:hover { background: rgba(255, 255, 255, .15); }
+.merged svg { flex: none; fill: #b996ff; }
+.merged p { margin-block: 14px 22px; color: #d6d6d0; }
+.btn-accent { background: var(--accent); color: var(--ink); }
+.ink a:focus-visible, .command:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Trading bot: two fixed charts, images with their labels in HTML */
 .portfolio { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto auto auto; gap: 0 48px; margin-top: 34px; padding-top: 30px; border-top: 1px solid var(--line); }
@@ -384,9 +358,6 @@ math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; 
 }
 
 @media (max-width: 980px) {
-  .you { grid-column: 1 / -1; }
-  .scene { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .merged ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 52px; }
   .bento { max-width: 620px; }
   .nav-links { gap: 20px; }
@@ -404,9 +375,6 @@ math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; 
   .eyebrow { font-size: .82rem; }
   .project, .feature { grid-column: 1 / -1; padding: 26px 22px; }
   .tester { padding: 26px 22px; }
-  .stop-demo { padding: 20px 14px; }
-  .panel { padding: 16px; }
-  .scene, .merged ul { grid-template-columns: minmax(0, 1fr); }
   .columns, .pairs, .contribs { grid-template-columns: minmax(0, 1fr); }
   .org-logo { height: 32px; max-width: 104px; }
   .role { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-block: 26px; }
