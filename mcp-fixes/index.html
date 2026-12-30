@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bugs in MCP servers, before and after | Antonio Moroño Moreno</title>
+  <meta name="description" content="Bugs Antonio Moroño found in MCP servers, SDKs and proxies, each replayed before and after its fix.">
+  <meta property="og:title" content="Bugs in MCP servers, before and after">
+  <meta property="og:description" content="Bugs I found in MCP servers, SDKs and proxies, each replayed before and after its fix.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23141414'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-style='italic' font-size='20' text-anchor='middle' fill='%23f3d65b'%3Eam%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=2026-12-30a">
+  <link rel="stylesheet" href="fixes.css?v=2026-12-30a">
+</head>
+<body>
+  <div class="wash" aria-hidden="true"></div>
+
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="../">Antonio Moroño</a>
+      <a class="btn btn-dark btn-small" href="../#mcp-tester"><span aria-hidden="true">←</span> Back to my work</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="wrap fixes-head">
+      <h1>Real bugs, <em>replayed</em>.</h1>
+      <p class="lede">AI agents reach other software through MCP servers. I test those servers with <a href="https://github.com/ar70n/mcp-tester" rel="noopener">mcp-tester</a>, report what breaks and, where I can, send the fix. These are the bugs that are now fixed, before and after. The examples are simplified.</p>
+    </section>
+
+    <section class="wrap fixes" aria-labelledby="mine">
+      <h2 id="mine">Fixed with my pull requests</h2>
+        <article class="card bug" id="stop">
+          <header>
+            <div class="bug-top"><p class="tag">mcp-remote</p><p class="badge"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/></svg>Merged</p></div>
+            <h3>Stop didn't <em>stop</em></h3>
+            <p>You ask an agent to search your files, change your mind and press Stop. The agent goes quiet, so it looks as if it worked. But mcp-remote, the bridge to the server, passed your Stop on in a way the server ignored.</p>
+            <p class="pr-links"><a href="https://github.com/punkpeye/mcp-remote/pull/409" rel="noopener">PR #409 ↗</a> <a href="https://github.com/punkpeye/mcp-remote/pull/415" rel="noopener">PR #415 ↗</a></p>
+          </header>
+          <div class="scene" data-scene="stop">
+            <div class="panel you">
+              <p class="panel-title">What you see</p>
+              <p class="bubble">Find this customer in our 60 files.</p>
+              <p class="reply">Search stopped.</p>
+              <p class="stop pressed"><span aria-hidden="true"></span><b>You pressed Stop</b></p>
+            </div>
+            <div class="panel before" role="img" aria-label="Before the fix, the server has read 24 files when you press Stop and goes on to read all 60.">
+              <p class="panel-title">The server, before</p>
+              <div class="files"><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i></div>
+              <p class="count">60 of 60 files read</p>
+              <p class="verdict">36 of them after you pressed Stop</p>
+            </div>
+            <div class="panel after" role="img" aria-label="After the fix, the server stops at the 24 files it had read when you pressed Stop.">
+              <p class="panel-title">The server, after</p>
+              <div class="files"><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i class="read"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <p class="count">24 of 60 files read</p>
+              <p class="verdict">It stopped when you did</p>
+            </div>
+          </div>
+          <button class="replay" type="button" hidden><span aria-hidden="true">↺</span> Replay</button>
+        </article>
+
+        <article class="card bug" id="names">
+          <header>
+            <div class="bug-top"><p class="tag">ToolHive</p><p class="badge"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/></svg>Merged</p></div>
+            <h3>Cancelled under the wrong <em>name</em></h3>
+            <p>ToolHive sits between a client and its server, and gives every request a new name on the way through. When you cancelled, it passed on the name you knew, not the one the server knew.</p>
+            <p class="pr-links"><a href="https://github.com/stacklok/toolhive/pull/7481" rel="noopener">PR #7481 ↗</a></p>
+          </header>
+          <div class="scene" data-scene="names">
+            <div class="panel you">
+              <p class="panel-title">What you send</p>
+              <p class="bubble">Request <b>1</b>: build the yearly report.</p>
+              <p class="bubble second">Cancel request <b>1</b>.</p>
+            </div>
+            <div class="panel before" role="img" aria-label="Before the fix, the server knows the job as a7f3, is told to cancel 1, and finishes the job.">
+              <p class="panel-title">The server, before</p>
+              <p class="ticket">Working on <b>a7f3</b></p>
+              <div class="bar"><i style="transform:scaleX(1)"></i></div>
+              <p class="note">Cancel <b>1</b></p>
+              <p class="verdict">No request 1 here, so it finished the job</p>
+            </div>
+            <div class="panel after" role="img" aria-label="After the fix, the server is told to cancel a7f3 and stops partway.">
+              <p class="panel-title">The server, after</p>
+              <p class="ticket">Working on <b>a7f3</b></p>
+              <div class="bar"><i style="transform:scaleX(0.4)"></i></div>
+              <p class="note">Cancel <b>a7f3</b></p>
+              <p class="verdict">That one it knows, so it stopped</p>
+            </div>
+          </div>
+          <button class="replay" type="button" hidden><span aria-hidden="true">↺</span> Replay</button>
+        </article>
+
+        <article class="card bug" id="digits">
+          <header>
+            <div class="bug-top"><p class="tag">ToolHive</p><p class="badge"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/></svg>Merged</p></div>
+            <h3>One digit <em>off</em></h3>
+            <p>Very large whole numbers came out of the proxy with the wrong last digits, in both directions and with no error. An ID that long quietly turned into a different ID. supergateway had the same problem, and its team fixed it after my report.</p>
+            <p class="pr-links"><a href="https://github.com/stacklok/toolhive/pull/7629" rel="noopener">PR #7629 ↗</a> <a href="https://github.com/supercorp-ai/supergateway/pull/491" rel="noopener">supergateway PR #491 ↗</a></p>
+          </header>
+          <div class="scene" data-scene="digits">
+            <div class="panel you">
+              <p class="panel-title">You ask for customer</p>
+              <p class="digits"><span>9</span><span>0</span><span>0</span><span>7</span><span>1</span><span>9</span><span>9</span><span>2</span><span>5</span><span>4</span><span>7</span><span>4</span><span>0</span><span>9</span><span>9</span><span class="">3</span></p>
+            </div>
+            <div class="panel before" role="img" aria-label="Before the fix, the server receives 9007199254740992, which ends in 2 instead of 3.">
+              <p class="panel-title">The server gets, before</p>
+              <p class="digits"><span>9</span><span>0</span><span>0</span><span>7</span><span>1</span><span>9</span><span>9</span><span>2</span><span>5</span><span>4</span><span>7</span><span>4</span><span>0</span><span>9</span><span>9</span><span class="bad">2</span></p>
+              <p class="verdict">A different customer</p>
+            </div>
+            <div class="panel after" role="img" aria-label="After the fix, the server receives 9007199254740993, the number you sent.">
+              <p class="panel-title">The server gets, after</p>
+              <p class="digits"><span>9</span><span>0</span><span>0</span><span>7</span><span>1</span><span>9</span><span>9</span><span>2</span><span>5</span><span>4</span><span>7</span><span>4</span><span>0</span><span>9</span><span>9</span><span class="good">3</span></p>
+              <p class="verdict">The one you asked for</p>
+            </div>
+          </div>
+          <button class="replay" type="button" hidden><span aria-hidden="true">↺</span> Replay</button>
+        </article>
+
+        <article class="card bug" id="ping">
+          <header>
+            <div class="bug-top"><p class="tag">FastMCP</p><p class="badge"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/></svg>Merged</p></div>
+            <h3>Still <em>there?</em></h3>
+            <p>Clients check now and then that a server is alive. The newer protocol dropped that question, so when a FastMCP proxy stood between an older client and a newer server, it answered that no such question existed.</p>
+            <p class="pr-links"><a href="https://github.com/PrefectHQ/fastmcp/pull/7454" rel="noopener">PR #7454 ↗</a></p>
+          </header>
+          <div class="scene" data-scene="ping">
+            <div class="panel you">
+              <p class="panel-title">The client asks</p>
+              <ul class="rows"><li class="ask">Still there?</li><li class="ask">Still there?</li><li class="ask">Still there?</li></ul>
+            </div>
+            <div class="panel before" role="img" aria-label="Before the fix, the proxy answers Method not found each time.">
+              <p class="panel-title">The proxy, before</p>
+              <ul class="rows"><li class="no">Method not found</li><li class="no">Method not found</li><li class="no">Method not found</li></ul>
+              <p class="verdict">Running fine, but it looks broken</p>
+            </div>
+            <div class="panel after" role="img" aria-label="After the fix, the proxy answers yes each time.">
+              <p class="panel-title">The proxy, after</p>
+              <ul class="rows"><li class="yes">Yes</li><li class="yes">Yes</li><li class="yes">Yes</li></ul>
+              <p class="verdict">Running fine, and it says so</p>
+            </div>
+          </div>
+          <button class="replay" type="button" hidden><span aria-hidden="true">↺</span> Replay</button>
+        </article>
+
+        <article class="card bug" id="early">
+          <header>
+            <div class="bug-top"><p class="tag">MCP Rust SDK</p><p class="badge"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/></svg>Merged</p></div>
+            <h3>Two words that shut it <em>down</em></h3>
+            <p>With the official Rust SDK, a client could open with a question and then say “never mind”. That is allowed. But the server was only expecting requests at that point, took the message for an error and exited.</p>
+            <p class="pr-links"><a href="https://github.com/modelcontextprotocol/rust-sdk/pull/1506" rel="noopener">PR #1506 ↗</a></p>
+          </header>
+          <div class="scene" data-scene="early">
+            <div class="panel you">
+              <p class="panel-title">The client says</p>
+              <ul class="rows"><li class="ask">What can you do?</li><li class="ask">Never mind.</li><li class="ask">List your tools.</li></ul>
+            </div>
+            <div class="panel before" role="img" aria-label="Before the fix, the server answers the first message, exits on the second and never answers the third.">
+              <p class="panel-title">The server, before</p>
+              <ul class="rows"><li class="yes">Answers</li><li class="no">Exits</li><li class="gone">No answer</li></ul>
+              <p class="lamp off"><i></i><b>Shut down</b></p>
+            </div>
+            <div class="panel after" role="img" aria-label="After the fix, the server answers the first message, carries on after the second and answers the third.">
+              <p class="panel-title">The server, after</p>
+              <ul class="rows"><li class="yes">Answers</li><li class="calm">Carries on</li><li class="yes">Answers</li></ul>
+              <p class="lamp on"><i></i><b>Running</b></p>
+            </div>
+          </div>
+          <button class="replay" type="button" hidden><span aria-hidden="true">↺</span> Replay</button>
+        </article>
+
+        <article class="card bug" id="tools">
+          <header>
+            <div class="bug-top"><p class="tag">Supabase MCP</p><p class="badge"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/></svg>Merged</p></div>
+            <h3>One service down, every tool <em>gone</em></h3>
+            <p>To describe its documentation search, the server looked something up in the documentation service each time a client asked for its tools. With that service down, the whole list failed, database tools included.</p>
+            <p class="pr-links"><a href="https://github.com/supabase/mcp/pull/721" rel="noopener">PR #721 ↗</a></p>
+          </header>
+          <div class="scene" data-scene="tools">
+            <div class="panel you">
+              <p class="panel-title">What you see</p>
+              <p class="bubble">Which tools do you have?</p>
+              <p class="lamp off"><i></i><b>Documentation service: down</b></p>
+            </div>
+            <div class="panel before" role="img" aria-label="Before the fix, none of the tools are listed.">
+              <p class="panel-title">The list, before</p>
+              <ul class="tools"><li class="out">list_tables</li><li class="out">execute_sql</li><li class="out">apply_migration</li><li class="out">get_logs</li><li class="out">deploy_edge_function</li><li class="out">create_branch</li><li class="out">list_projects</li><li class="out">search_docs</li></ul>
+              <p class="verdict">No tools at all</p>
+            </div>
+            <div class="panel after" role="img" aria-label="After the fix, all the tools are listed.">
+              <p class="panel-title">The list, after</p>
+              <ul class="tools"><li class="in">list_tables</li><li class="in">execute_sql</li><li class="in">apply_migration</li><li class="in">get_logs</li><li class="in">deploy_edge_function</li><li class="in">create_branch</li><li class="in">list_projects</li><li class="in">search_docs</li></ul>
+              <p class="verdict">All of them, docs search included</p>
+            </div>
+          </div>
+          <button class="replay" type="button" hidden><span aria-hidden="true">↺</span> Replay</button>
+        </article>
+
+        <article class="card bug" id="wait">
+          <header>
+            <div class="bug-top"><p class="tag">Hugging Face MCP</p><p class="badge"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/></svg>Merged</p></div>
+            <h3>Waiting for an answer that never <em>comes</em></h3>
+            <p>Ask about a model, and the server asks the Hugging Face Hub. If the Hub took the call and then said nothing, the server waited with it, for as long as it took. Now it gives up after 12.5 seconds.</p>
+            <p class="pr-links"><a href="https://github.com/huggingface/hf-mcp-server/pull/326" rel="noopener">PR #326 ↗</a></p>
+          </header>
+          <div class="scene" data-scene="wait">
+            <div class="panel you">
+              <p class="panel-title">What you see</p>
+              <p class="bubble">Tell me about this model.</p>
+              <p class="lamp off"><i></i><b>Hub: connected, but silent</b></p>
+            </div>
+            <div class="panel before" role="img" aria-label="Before the fix, the server is still waiting after 10 minutes.">
+              <p class="panel-title">The server, before</p>
+              <div class="dial" style="--turn:1"><b>10 min</b></div>
+              <p class="verdict">Still waiting</p>
+            </div>
+            <div class="panel after" role="img" aria-label="After the fix, the server gives up after 12.5 seconds and answers.">
+              <p class="panel-title">The server, after</p>
+              <div class="dial" style="--turn:0.208"><b>12.5 s</b></div>
+              <p class="verdict">Gave up and answered</p>
+            </div>
+          </div>
+          <button class="replay" type="button" hidden><span aria-hidden="true">↺</span> Replay</button>
+        </article>
+
+    </section>
+
+    <section class="wrap fixes" aria-labelledby="theirs">
+      <h2 id="theirs">Reported by me, fixed by their teams</h2>
+        <article class="card bug" id="rooms">
+          <header>
+            <div class="bug-top"><p class="tag">Arcade MCP</p><p class="badge team">Fixed by its own team</p></div>
+            <h3>Turned away, but the room stayed <em>booked</em></h3>
+            <p>A server keeps a session open for each client. Here even a request it refused opened one, and nothing closed it. There was a setting to limit sessions, but nothing read it, so memory only grew.</p>
+            <p class="pr-links"><a href="https://github.com/ArcadeAI/arcade-mcp/pull/1064" rel="noopener">Their fix, PR #1064 ↗</a> <a href="https://github.com/ArcadeAI/arcade-mcp/pull/1060" rel="noopener">My proposal, PR #1060 ↗</a></p>
+          </header>
+          <div class="scene" data-scene="rooms">
+            <div class="panel you">
+              <p class="panel-title">What arrives</p>
+              <p class="tally">40</p>
+              <p class="reply">requests, all refused</p>
+            </div>
+            <div class="panel before" role="img" aria-label="Before the fix, 40 refused requests leave 40 sessions open.">
+              <p class="panel-title">The server, before</p>
+              <div class="files rooms"><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i><i class="late"></i></div>
+              <p class="count">40 sessions left open</p>
+              <p class="verdict">And nobody in them</p>
+            </div>
+            <div class="panel after" role="img" aria-label="After the fix, 40 refused requests leave no session open.">
+              <p class="panel-title">The server, after</p>
+              <div class="files rooms"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <p class="count">0 sessions left open</p>
+              <p class="verdict">Refused means refused</p>
+            </div>
+          </div>
+          <button class="replay" type="button" hidden><span aria-hidden="true">↺</span> Replay</button>
+        </article>
+
+        <article class="card bug" id="letter">
+          <header>
+            <div class="bug-top"><p class="tag">mcp-access-point</p><p class="badge team">Fixed by its own team</p></div>
+            <h3>An answer with no name on <em>it</em></h3>
+            <p>Every request carries an ID, so that its answer can find the way back. IDs can be numbers or text. This gateway only handled numbers: with a text ID, it sent the bare answer and left the client to guess.</p>
+            <p class="pr-links"><a href="https://github.com/sxhxliang/mcp-access-point/pull/29" rel="noopener">Their fix, PR #29 ↗</a> <a href="https://github.com/sxhxliang/mcp-access-point/issues/28" rel="noopener">My report, issue #28 ↗</a></p>
+          </header>
+          <div class="scene" data-scene="letter">
+            <div class="panel you">
+              <p class="panel-title">The client asks</p>
+              <p class="bubble">Request <b>req-xyz</b>: which pets are available?</p>
+            </div>
+            <div class="panel before" role="img" aria-label="Before the fix, the answer arrives without the request ID.">
+              <p class="panel-title">The answer, before</p>
+              <div class="letter bad"><p>Reply to: <b>—</b></p><code>{"ok": true}</code></div>
+              <p class="verdict">Whose answer is this?</p>
+            </div>
+            <div class="panel after" role="img" aria-label="After the fix, the answer arrives marked as the reply to req-xyz.">
+              <p class="panel-title">The answer, after</p>
+              <div class="letter good"><p>Reply to: <b>req-xyz</b></p><code>{"ok": true}</code></div>
+              <p class="verdict">Back to the right request</p>
+            </div>
+          </div>
+          <button class="replay" type="button" hidden><span aria-hidden="true">↺</span> Replay</button>
+        </article>
+
+    </section>
+
+    <p class="wrap more">More fixes are in review: <a href="https://github.com/search?q=author%3Aar70n+type%3Apr+-user%3Aar70n&amp;type=pullrequests" rel="noopener">all my pull requests to other projects ↗</a></p>
+  </main>
+
+  <footer class="wrap footer">
+    <p>© 2026 Antonio Moroño Moreno</p>
+  </footer>
+  <!-- Bump ?v= when these files change, so returning visitors skip their cached copy -->
+  <script src="scenes.js?v=2026-12-30a" defer></script>
+</body>
+</html>
