@@ -127,27 +127,27 @@
           <div class="portfolio">
             <figure>
               <h4>What if luck had dealt another order?</h4>
-              <p>The portfolio’s backtest, reshuffled 10,000 times. The end never changes; the falls along the way do. In 95 of every 100 runs the worst one stays under 13%.</p>
+              <p>The portfolio’s backtest, reshuffled 10,000 times. The end never changes; the falls along the way do. In 95 of every 100 runs the worst one stays under 9%.</p>
               <div class="plot" role="img" aria-label="Monte Carlo chart: 110 reshuffled paths of the portfolio, all ending at the same value, with the real path in black.">
                 <img src="assets/bot-monte-carlo.svg" alt="" width="1000" height="1000" loading="lazy">
-                <div class="ticks-y" aria-hidden="true"><i style="top:90.5%">0%</i><i style="top:61.7%">+50%</i><i style="top:41.2%">+100%</i><i style="top:12.4%">+200%</i></div>
+                <div class="ticks-y" aria-hidden="true"><i style="top:90.5%">0%</i><i style="top:52.5%">+50%</i><i style="top:25.5%">+100%</i></div>
                 <div class="ticks-x" aria-hidden="true"><i style="left:0%">Aug 2018</i><i style="left:100%">Mar 2026</i></div>
               </div>
               <p class="key"><span><i style="background:var(--ink)"></i>Real order</span><span><i style="background:#d3a63a"></i>Reshuffled</span></p>
             </figure>
             <figure>
               <h4>Why not just pick the best one?</h4>
-              <p>Each grey dot is one way of splitting the money; darker ones earn more per unit of risk. An equal split swings less than three of the four strategies on their own.</p>
-              <div class="plot" role="img" aria-label="Mean-variance chart. Return and volatility per year: equal split 14.8% and 9.0%; gold and bitcoin 23.4% and 17.6%; bitcoin 16.7% and 15.8%; dollar–yen 13.8% and 15.0%; S&amp;P 500 dips 5.2% and 6.5%.">
+              <p>Each grey dot is one way of splitting the money; darker ones earn more per unit of risk. An equal split swings less than five of the six strategies on their own.</p>
+              <div class="plot" role="img" aria-label="Mean-variance chart. Return and volatility per year: equal split 11.0% and 6.1%; gold and bitcoin 23.4% and 17.6%; bitcoin 16.7% and 15.8%; dollar–yen 13.8% and 15.0%; S&amp;P 500 dips 5.2% and 6.5%; long bonds 3.6% and 6.2%; euro–yen 3.3% and 4.2%.">
                 <img src="assets/bot-mean-variance.svg" alt="" width="1000" height="1000" loading="lazy">
                 <div class="ticks-y" aria-hidden="true"><i style="top:100%">0%</i><i style="top:62.5%">10%</i><i style="top:25%">20%</i></div>
                 <div class="ticks-x" aria-hidden="true"><i style="left:0%">0%</i><i style="left:25.8%">5%</i><i style="left:51.6%">10%</i><i style="left:77.3%">15%</i></div>
-                <div class="marks" aria-hidden="true"><b style="left:46.6%;top:44.6%">Equal split</b><span style="left:90.9%;top:12.3%">Gold–bitcoin</span><span style="left:81.7%;top:37.5%">Bitcoin</span><span style="left:77.4%;top:48.2%">Dollar–yen</span><span style="left:33.4%;top:80.6%" class="after">S&amp;P 500 dips</span></div>
+                <div class="marks" aria-hidden="true"><b style="left:31.5%;top:58.8%">Equal split</b><span style="left:90.9%;top:12.3%">Gold–bitcoin</span><span style="left:81.7%;top:37.5%">Bitcoin</span><span style="left:77.4%;top:48.2%">Dollar–yen</span><span style="left:33.4%;top:80.6%" class="after">S&amp;P 500 dips</span><span style="left:32.1%;top:86.4%" class="after">Long bonds</span><span style="left:21.7%;top:87.6%">Euro–yen</span></div>
               </div>
               <p class="key">Return per year (vertical) against volatility per year (horizontal). Along the dashed line, every point earns the same per unit of risk.</p>
             </figure>
           </div>
-          <p class="portfolio-note">Snapshot from 26 December 2026. Backtest after costs, on years I had already seen, so expect worse from here. The portfolio keeps changing, and the Strategy desk has its latest version.</p>
+          <p class="portfolio-note">Snapshot from 30 December 2026: eight strategies are in demo, and the six shown here make up the portfolio. Backtest after costs, on years I had already seen, so expect worse from here. The portfolio keeps changing, and the Strategy desk has its latest version.</p>
           <p class="portfolio-link"><a class="btn btn-dark btn-small" href="strategy-desk/">Open the Strategy desk <span aria-hidden="true">→</span></a></p>
           <ul class="chips">
             <li>Python</li><li>asyncio</li><li>ib_async</li><li>cTrader Open API</li><li>SQLite</li><li>Backtesting</li><li>Linux</li>
@@ -248,12 +248,16 @@
               </div>
               <div>
                 <h4>Physics-based data quality</h4>
-                <p>I extended the integrations to retrieve technical metadata and built a preliminary theoretical model of the expected values, so readings that are physically impossible, frozen or missing get flagged before they reach downstream models. I also reviewed and tuned the forecasting models.</p>
+                <p>I extended the integrations to retrieve technical metadata and built a preliminary theoretical model of the expected values with pvlib, so readings that are physically impossible, frozen or missing get flagged before they reach downstream models. I also reviewed and tuned the forecasting models.</p>
+              </div>
+              <div>
+                <h4>Any date, on request</h4>
+                <p>Another pipeline produces weather predictions every day on AWS Lambda. I'm extending it so that we can ask it for a specific date. After about ten days ECMWF no longer offers the files it needs, so it has to look for them across several sources. I also work on its tests, structure and CI/CD.</p>
               </div>
             </div>
             <p class="takeaway">What it taught me: resilience patterns such as retries, idempotence and checkpointing, and applying SOLID design to messy real-world APIs.</p>
             <ul class="chips">
-              <li>Python</li><li>pandas</li><li>REST APIs</li><li>ipywidgets</li><li>Time series</li><li>Data quality</li>
+              <li>Python</li><li>pandas</li><li>REST APIs</li><li>ipywidgets</li><li>pvlib</li><li>AWS Lambda</li><li>Time series</li><li>Data quality</li>
             </ul>
           </div>
         </article>
@@ -267,7 +271,7 @@
                 <p class="position">Software Engineering Intern, R&amp;D</p>
               </div>
             </div>
-            <p class="summary">I spent 406 hours on-site in the R&amp;D department, working on a tactical communications (VoIP) simulator in a Scrum team.</p>
+            <p class="summary">I spent 406 hours on-site in the R&amp;D department, working on a tactical communications (VoIP) simulator in a Scrum team. I was its only developer until a support colleague joined.</p>
             <div class="contribs">
               <div>
                 <h4>Simulator features in Java</h4>
@@ -275,11 +279,11 @@
               </div>
               <div>
                 <h4>Distributed simulation launcher</h4>
-                <p>I designed and wrote a Python launcher that runs simulations across several machines. It is installed as a Windows service and combines PowerShell automation, Windows registry configuration and multithreading. It cut setup time from several minutes to under ten seconds.</p>
+                <p>I designed and wrote a Python launcher that runs simulations across several machines. It follows a master–worker architecture I chose: a FastAPI service waits on every computer, and the master sends all of them their configuration at once. It is installed as a Windows service and combines PowerShell automation, Windows registry configuration and multithreading. It cut setup time from several minutes to under ten seconds.</p>
               </div>
               <div>
                 <h4>Fixing the design, late in the project</h4>
-                <p>When a deep design incompatibility appeared with implementation well advanced, I took on the main developer's responsibilities. I redefined parts of the design and re-implemented the affected legacy components so the new functionality fitted without losing what already worked, moving the system towards a scalable design.</p>
+                <p>When a deep design incompatibility appeared with implementation well advanced, I took on the main developer's responsibilities. The code assumed everywhere, from messaging to voice and interface, that a radio had one channel, and the simulator needed radios with two. I redefined parts of the design and re-implemented the affected legacy components so the new functionality fitted without losing what already worked, moving the system towards a scalable design.</p>
               </div>
               <div>
                 <h4>Leading a colleague</h4>
@@ -287,7 +291,7 @@
               </div>
             </div>
             <ul class="chips">
-              <li>Java (GEF)</li><li>Python</li><li>MQTT</li><li>REST APIs</li><li>Windows services</li><li>PowerShell</li><li>Angular</li><li>Scrum</li>
+              <li>Java (GEF)</li><li>Python</li><li>MQTT</li><li>FastAPI</li><li>REST APIs</li><li>Windows services</li><li>PowerShell</li><li>Angular</li><li>Scrum</li>
             </ul>
           </div>
         </article>
@@ -377,10 +381,10 @@
             <dt>Languages</dt><dd>Python, Java, C, SQL, R, MATLAB, Bash, VHDL, RISC-V assembly</dd>
             <dt>Distributed</dt><dd>Docker, Kubernetes, RabbitMQ, Mosquitto MQTT, Quart, FastAPI</dd>
             <dt>Databases</dt><dd>PostgreSQL, MongoDB, SQLite</dd>
-            <dt>Data</dt><dd>Pandas, NumPy, PySpark, Matplotlib, Seaborn, tidyverse, ggplot2</dd>
+            <dt>Data</dt><dd>Pandas, NumPy, PySpark, pvlib, Matplotlib, Seaborn, tidyverse, ggplot2</dd>
             <dt>HPC</dt><dd>MPI, SLURM, OpenMP, CUDA, SIMD/AVX, Valgrind</dd>
             <dt>Systems</dt><dd>Linux, POSIX threads and IPC, sockets, libpcap</dd>
-            <dt>Tools</dt><dd>Git, JUnit, Conda, GCP, Scrum, AI-assisted workflows</dd>
+            <dt>Tools</dt><dd>Git, JUnit, Conda, GCP, AWS Lambda, Scrum, AI-assisted workflows</dd>
             <dt>Certifications</dt><dd><a href="https://www.credly.com/badges/029ab06e-9f36-4b84-8045-c6b6a53a0b81/linked_in_profile" rel="noopener">Google Cloud Engineering Certificate ↗</a>; HackerRank SQL (Advanced); Hack The Box Web Penetration Tester and Operating Systems Fundamentals paths</dd>
             <dt>Spoken</dt><dd>Spanish (native), English (Cambridge C1)</dd>
           </dl>
